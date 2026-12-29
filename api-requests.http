@@ -1,0 +1,212 @@
+@baseUrl = http://localhost:8080
+
+### 1. Login as USER
+# @name userLogin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@college.edu",
+  "password": "User@123"
+}
+
+### 2. Login as ADMIN
+# @name adminLogin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@college.edu",
+  "password": "Admin@123"
+}
+
+### 3. Login as SUPER_ADMIN
+# @name superAdminLogin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "superadmin@college.edu",
+  "password": "SuperAdmin@123"
+}
+
+### 4. Register a New USER
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Aarav Sharma",
+  "email": "aarav@college.edu",
+  "password": "Password@123",
+  "phone": "9876501234"
+}
+
+### 5. View Active Categories (Public)
+GET {{baseUrl}}/api/categories
+
+### 6. View Products by Category (Public)
+GET {{baseUrl}}/api/products/category/1
+
+### 7. Search Products (Public)
+GET {{baseUrl}}/api/products?search=Keyboard
+
+### 8. Add Address (USER)
+POST {{baseUrl}}/api/addresses
+Authorization: Bearer {{userLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "recipientName": "Demo Student",
+  "phone": "9876543210",
+  "streetLine1": "Hostel Block A, Room 204",
+  "streetLine2": "Campus Road",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "postalCode": "560001",
+  "country": "India",
+  "defaultAddress": true
+}
+
+### 9. Add Product to Cart (USER)
+POST {{baseUrl}}/api/cart/items
+Authorization: Bearer {{userLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### 10. View Cart (USER)
+GET {{baseUrl}}/api/cart
+Authorization: Bearer {{userLogin.response.body.token}}
+
+### 11. Update Cart Item Quantity (USER)
+PUT {{baseUrl}}/api/cart/items/1
+Authorization: Bearer {{userLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+### 12. Validate Cart Before Payment (USER)
+POST {{baseUrl}}/api/cart/validate
+Authorization: Bearer {{userLogin.response.body.token}}
+
+### 13. Checkout - Simulate Payment Failure (stock NOT reduced)
+POST {{baseUrl}}/api/orders/checkout
+Authorization: Bearer {{userLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "addressId": 1,
+  "paymentMethod": "CARD",
+  "simulatePaymentFailure": true
+}
+
+### 14. Checkout - Successful Order (stock reduced & cart cleared)
+POST {{baseUrl}}/api/orders/checkout
+Authorization: Bearer {{userLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "addressId": 1,
+  "paymentMethod": "UPI",
+  "simulatePaymentFailure": false
+}
+
+### 15. View My Orders (USER)
+GET {{baseUrl}}/api/orders
+Authorization: Bearer {{userLogin.response.body.token}}
+
+### 16. RBAC Check - USER trying ADMIN endpoint (Expect 403 Forbidden)
+POST {{baseUrl}}/api/admin/products
+Authorization: Bearer {{userLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "Unauthorized Item",
+  "sku": "NOPE-001",
+  "price": 100.00,
+  "initialStock": 5
+}
+
+### 17. ADMIN - Create Product
+POST {{baseUrl}}/api/admin/products
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "Gaming Mouse",
+  "sku": "ELEC-MS-004",
+  "description": "Ergonomic wireless gaming mouse",
+  "price": 1599.00,
+  "initialStock": 12,
+  "categoryId": 1,
+  "enabled": true
+}
+
+### 18. ADMIN - Update Product Price
+PATCH {{baseUrl}}/api/admin/products/1/price
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "price": 2799.00
+}
+
+### 19. ADMIN - Update Product Inventory
+PATCH {{baseUrl}}/api/admin/products/1/inventory
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "availableQuantity": 30
+}
+
+### 20. ADMIN - Disable Product
+PATCH {{baseUrl}}/api/admin/products/3/status
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "enabled": false
+}
+
+### 21. ADMIN - Assign Category
+PATCH {{baseUrl}}/api/admin/products/4/category
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "categoryId": 2
+}
+
+### 22. SUPER_ADMIN - Create Category
+POST {{baseUrl}}/api/super-admin/categories
+Authorization: Bearer {{superAdminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "Accessories",
+  "description": "Laptop bags, stands, and cables",
+  "active": true
+}
+
+### 23. SUPER_ADMIN - View All Users
+GET {{baseUrl}}/api/super-admin/users
+Authorization: Bearer {{superAdminLogin.response.body.token}}
+
+### 24. SUPER_ADMIN - View All Orders
+GET {{baseUrl}}/api/super-admin/orders
+Authorization: Bearer {{superAdminLogin.response.body.token}}
+
+### 25. SUPER_ADMIN - Update User Role
+PATCH {{baseUrl}}/api/super-admin/users/3/role
+Authorization: Bearer {{superAdminLogin.response.body.token}}
+Content-Type: application/json
+
+{
+  "role": "ADMIN"
+}
