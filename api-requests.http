@@ -16,8 +16,8 @@ POST {{baseUrl}}/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "admin@college.edu",
-  "password": "Admin@123"
+  "email": "vishu@gmail.com",
+  "password": "vishu@123"
 }
 
 ### 3. Login as SUPER_ADMIN
@@ -26,8 +26,8 @@ POST {{baseUrl}}/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "superadmin@college.edu",
-  "password": "SuperAdmin@123"
+  "email": "vishal@gmail.com",
+  "password": "vishal@123"
 }
 
 ### 4. Register a New USER

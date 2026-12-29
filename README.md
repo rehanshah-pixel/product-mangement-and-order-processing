@@ -234,8 +234,8 @@ DB_PASSWORD=your_mysql_password mvn spring-boot:run
 
 | Role | Email | Password |
 | --- | --- | --- |
-| `SUPER_ADMIN` | `superadmin@college.edu` | `SuperAdmin@123` |
-| `ADMIN` | `admin@college.edu` | `Admin@123` |
+| `SUPER_ADMIN` | `vishal@gmail.com` | `vishal@123` |
+| `ADMIN` | `vishu@gmail.com` | `vishu@123` |
 | `USER` | `user@college.edu` | `User@123` |
 
 Seeded sample products include `Wireless Headphones` (stock `25`), `Mechanical Keyboard` (stock `15`), `USB-C Hub 7-in-1` (stock `4` — handy for testing insufficient inventory!), `Spring Boot in Action` (stock `40`), `Database Systems Concepts` (stock `20`), and `Spiral Notebook Pack (5)` (stock `60`).

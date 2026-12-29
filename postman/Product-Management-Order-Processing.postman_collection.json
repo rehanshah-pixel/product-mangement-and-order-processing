@@ -66,7 +66,7 @@
             "url": "{{baseUrl}}/api/auth/login",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@college.edu\",\n  \"password\": \"Admin@123\"\n}"
+              "raw": "{\n  \"email\": \"vishu@gmail.com\",\n  \"password\": \"vishu@123\"\n}"
             }
           }
         },
@@ -87,7 +87,7 @@
             "url": "{{baseUrl}}/api/auth/login",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"superadmin@college.edu\",\n  \"password\": \"SuperAdmin@123\"\n}"
+              "raw": "{\n  \"email\": \"vishal@gmail.com\",\n  \"password\": \"vishal@123\"\n}"
             }
           }
         }

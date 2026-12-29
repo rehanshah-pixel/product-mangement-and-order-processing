@@ -56,8 +56,8 @@ public class DataSeeder implements CommandLineRunner {
         Role adminRole = ensureRole(RoleName.ADMIN, "Product and inventory manager role");
         Role superAdminRole = ensureRole(RoleName.SUPER_ADMIN, "Full system administrator role");
 
-        ensureUser("Super Admin", "superadmin@college.edu", "SuperAdmin@123", "9000000001", superAdminRole);
-        ensureUser("Store Admin", "admin@college.edu", "Admin@123", "9000000002", adminRole);
+        ensureUser("Super Admin", "vishal@gmail.com", "vishal@123", "9000000001", superAdminRole);
+        ensureUser("Store Admin", "vishu@gmail.com", "vishu@123", "9000000002", adminRole);
         ensureUser("Demo Student", "user@college.edu", "User@123", "9000000003", userRole);
 
         Category electronics = ensureCategory("Electronics", "Laptops, audio gear, and accessories");
