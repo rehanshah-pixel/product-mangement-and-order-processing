@@ -5,7 +5,7 @@ set "MAVEN_CMD=C:\apache-maven\bin\mvn.cmd"
 
 if "%DB_USERNAME%"=="" set "DB_USERNAME=root"
 if "%DB_PASSWORD%"=="" (
-    set /p DB_PASSWORD="Enter your MySQL root password: "
+    set /p DB_PASSWORD="vishal.v@123: "
 )
 
 echo.
